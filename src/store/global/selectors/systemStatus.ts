@@ -1,3 +1,4 @@
+import { HOME_CUSTOMIZE_DEFAULTS } from '@/features/Home/CustomizeModal/config';
 import { type TopicGroupMode } from '@/types/topic';
 
 import type {
@@ -180,6 +181,9 @@ const taskListCollapsedGroupKeys = (scope: string) => (s: GlobalState) =>
   taskListCollapsedGroups(s).find((entry) => entry.scope === scope)?.keys;
 
 const taskListViewMode = (s: GlobalState) => s.status.taskListViewMode ?? 'list';
+
+/** The Scheduled tab opens on its calendar unless the table was picked. */
+const scheduledTaskViewMode = (s: GlobalState) => s.status.scheduledTaskViewMode ?? 'calendar';
 
 // Default the inline composer to collapsed so a populated task list keeps the
 // records at the top of the fold; the empty-state hero still shows the full
@@ -549,13 +553,15 @@ const mobileShowTopic = (s: GlobalState) => s.status.mobileShowTopic;
 const mobileShowPortal = (s: GlobalState) => s.status.mobileShowPortal;
 const showAgentBuilderPanel = (s: GlobalState) => s.status.showAgentBuilderPanel;
 const showHomeRail = (s: GlobalState) => s.status.showHomeRail ?? false;
-const showHomePortrait = (s: GlobalState) => s.status.showHomePortrait ?? true;
-const hiddenHomeWidgets = (s: GlobalState): string[] => s.status.hiddenHomeWidgets ?? [];
+const showHomePortrait = (s: GlobalState) =>
+  s.status.showHomePortrait ?? HOME_CUSTOMIZE_DEFAULTS.showHomePortrait;
+const hiddenHomeWidgets = (s: GlobalState): string[] =>
+  s.status.hiddenHomeWidgets ?? HOME_CUSTOMIZE_DEFAULTS.hiddenHomeWidgets;
 const homeGoalsCollapsed = (s: GlobalState): boolean => s.status.homeGoalsCollapsed ?? false;
 const teamBoardAttentionCollapsed = (s: GlobalState): boolean =>
   s.status.teamBoardAttentionCollapsed ?? false;
-const homeRecentsCount = (s: GlobalState): number => s.status.homeRecentsCount ?? 8;
-const homeTaskCount = (s: GlobalState): number => s.status.homeTaskCount ?? 8;
+const homeRecentsCount = (s: GlobalState): number =>
+  s.status.homeRecentsCount ?? HOME_CUSTOMIZE_DEFAULTS.homeRecentsCount;
 const showRightPanel = (s: GlobalState) => s.status.showRightPanel;
 const showWorkingOverview = (s: GlobalState) =>
   s.status.showWorkingOverview ?? !s.status.showRightPanel;
@@ -563,6 +569,7 @@ const showLeftPanel = (s: GlobalState) => s.status.showLeftPanel;
 const showPageAgentPanel = (s: GlobalState) => s.status.showPageAgentPanel;
 const showTaskAgentPanel = (s: GlobalState) => s.status.showTaskAgentPanel;
 const showTerminalPanel = (s: GlobalState) => s.status.showTerminalPanel;
+const showDeviceGatewayIndicator = (s: GlobalState) => s.status.showDeviceGatewayIndicator ?? false;
 const terminalPanelHeight = (s: GlobalState) => s.status.terminalPanelHeight || 320;
 const showFilePanel = (s: GlobalState) => s.status.showFilePanel;
 const showVerifyReportPanel = (s: GlobalState) => s.status.showVerifyReportPanel ?? true;
@@ -576,9 +583,6 @@ const modelDetailPanelExpandedKeys = (s: GlobalState): ModelDetailPanelExpandedK
 
   return MODEL_DETAIL_PANEL_EXPANDABLE_KEYS.filter((key) => !collapsedKeys.includes(key));
 };
-// Reads only the user-written key; the legacy `modelSwitchPanelGroupMode`
-// was seeded into persisted status and must not influence the default.
-const modelSwitchPanelGroupMode = (s: GlobalState) => s.status.modelSwitchPanelGroupBy || 'byModel';
 const modelSwitchPanelWidth = (s: GlobalState) => s.status.modelSwitchPanelWidth || 460;
 const pageAgentPanelWidth = (s: GlobalState) => s.status.pageAgentPanelWidth || 360;
 const workingSidebarWidth = (s: GlobalState) => s.status.workingSidebarWidth || 360;
@@ -693,7 +697,6 @@ export const systemStatusSelectors = {
   homeRailEmpty,
   homeRecentsCount,
   homeSelectedAgentId,
-  homeTaskCount,
   imagePanelWidth,
   imageTopicViewMode,
   imageTopicPanelWidth,
@@ -706,7 +709,6 @@ export const systemStatusSelectors = {
   mobileShowPortal,
   mobileShowTopic,
   modelDetailPanelExpandedKeys,
-  modelSwitchPanelGroupMode,
   modelSwitchPanelWidth,
   pageAgentPanelWidth,
   pagePageSize,
@@ -719,6 +721,7 @@ export const systemStatusSelectors = {
   taskKanbanHiddenPanelCollapsed,
   taskListCollapsedGroupKeys,
   taskListCollapsedGroups,
+  scheduledTaskViewMode,
   taskListViewMode,
   taskListFilter,
   taskListFilters,
@@ -731,6 +734,7 @@ export const systemStatusSelectors = {
   sidebarItems,
   sessionGroupKeys,
   showAgentBuilderPanel,
+  showDeviceGatewayIndicator,
   showFilePanel,
   showHomePortrait,
   showHomeRail,

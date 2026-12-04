@@ -32,6 +32,7 @@ import { MessageWriteMutations } from './write';
  */
 export class MessageModel {
   findById: MessageLookupQueries['findById'];
+  findReasoningByIds: MessageLookupQueries['findReasoningByIds'];
   findShareVisitorMessageIds: MessageLookupQueries['findShareVisitorMessageIds'];
   findByClientId: MessageLookupQueries['findByClientId'];
   findLatestAssistantMessageByThread: MessageLookupQueries['findLatestAssistantMessageByThread'];
@@ -64,6 +65,7 @@ export class MessageModel {
   countApproximate: MessageAnalyticsQueries['countApproximate'];
   countGroupByTopic: MessageAnalyticsQueries['countGroupByTopic'];
   topicMessageStats: MessageAnalyticsQueries['topicMessageStats'];
+  topicStatsFromCounts: MessageAnalyticsQueries['topicStatsFromCounts'];
   hasTopicMessages: MessageAnalyticsQueries['hasTopicMessages'];
   findFirstAssistantInTopic: MessageAnalyticsQueries['findFirstAssistantInTopic'];
   countWords: MessageAnalyticsQueries['countWords'];
@@ -79,6 +81,7 @@ export class MessageModel {
   createMessageQuery: MessageWriteMutations['createMessageQuery'];
   update: MessageWriteMutations['update'];
   updateMetadata: MessageWriteMutations['updateMetadata'];
+  updateStreamedContent: MessageWriteMutations['updateStreamedContent'];
 
   updatePluginState: MessagePluginStore['updatePluginState'];
   updateMessagePlugin: MessagePluginStore['updateMessagePlugin'];
@@ -157,6 +160,7 @@ export class MessageModel {
     this.annotations = annotations;
 
     this.findById = lookups.findById;
+    this.findReasoningByIds = lookups.findReasoningByIds;
     this.findShareVisitorMessageIds = lookups.findShareVisitorMessageIds;
     this.findByClientId = lookups.findByClientId;
     this.findLatestAssistantMessageByThread = lookups.findLatestAssistantMessageByThread;
@@ -185,6 +189,7 @@ export class MessageModel {
     this.countApproximate = analytics.countApproximate;
     this.countGroupByTopic = analytics.countGroupByTopic;
     this.topicMessageStats = analytics.topicMessageStats;
+    this.topicStatsFromCounts = analytics.topicStatsFromCounts;
     this.hasTopicMessages = analytics.hasTopicMessages;
     this.findFirstAssistantInTopic = analytics.findFirstAssistantInTopic;
     this.countWords = analytics.countWords;
@@ -199,6 +204,7 @@ export class MessageModel {
     this.createMessageQuery = writes.createMessageQuery;
     this.update = writes.update;
     this.updateMetadata = writes.updateMetadata;
+    this.updateStreamedContent = writes.updateStreamedContent;
     this.updatePluginState = plugins.updatePluginState;
     this.updateMessagePlugin = plugins.updateMessagePlugin;
     // The approval claim locks and writes message roots and plugin rows in one

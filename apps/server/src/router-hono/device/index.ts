@@ -1,6 +1,8 @@
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 
+import { noStore } from '../middlewares/noStore';
+import { managedCredentialCommand } from './handlers/managedCredentialCommand';
 import { managedDeviceToken, NO_STORE } from './handlers/managedDeviceToken';
 
 /**
@@ -12,6 +14,7 @@ const MAX_BODY_BYTES = 16 * 1024;
 
 const app = new Hono().basePath('/api/device');
 
+app.use('*', noStore());
 app.use(
   '*',
   bodyLimit({
@@ -22,5 +25,6 @@ app.use(
 
 // POST /api/device/managed/token — managed cloud device credential exchange
 app.post('/managed/token', managedDeviceToken);
+app.post('/managed/credential-command', managedCredentialCommand);
 
 export default app;

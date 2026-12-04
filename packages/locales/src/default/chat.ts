@@ -4,7 +4,27 @@ export default {
   'directMention.progress.thinking': 'Thinking…',
   'directMention.progress.usingTool': 'Using {{name}}…',
   'directMention.progress.viewFullRecord': 'View full record',
+  'heteroAgent.executionTarget.wakeNoDeviceTime':
+    'No cloud device time left. Upgrade your plan or add balance to wake this device.',
+  'heteroAgent.executionTarget.wakeRunningLimit':
+    'Your plan runs no more cloud devices at once. Let another device pause first.',
   'sharePage.app.linkCopied': 'Link copied',
+  'heteroAgent.antigravityQuota.title': 'Antigravity quota',
+  'heteroAgent.antigravityQuota.tooltip': 'View Antigravity model quotas',
+  'heteroAgent.antigravityQuota.fiveHour': '5 hours',
+  'heteroAgent.antigravityQuota.remainingAmount': '{{amount}} remaining',
+  'heteroAgent.antigravityQuota.unknown': 'Unknown',
+  'heteroAgent.antigravityQuota.disabled': 'Unavailable',
+  'heteroAgent.antigravityQuota.authRequired':
+    'Sign in with agy on the execution device, then try again.',
+  'heteroAgent.antigravityQuota.cliNotFound':
+    'Antigravity CLI was not found on this device. Install agy, then refresh.',
+  'heteroAgent.antigravityQuota.unsupported':
+    'Update agy to a version that supports structured quota queries, then refresh.',
+  'heteroAgent.antigravityQuota.timeout':
+    'The quota query timed out. Check the device connection and try again.',
+  'heteroAgent.antigravityQuota.error':
+    'Could not query Antigravity quota. Check the device and try again.',
 
   'sharePage.app.open': 'Open app',
   'sharePage.app.help': 'Trouble opening the app?',
@@ -260,6 +280,28 @@ export default {
   'audioPlayer.pause': 'Pause audio',
   'audioPlayer.play': 'Play audio',
   'audioPlayer.seek': 'Seek audio',
+  'agentDeliveries.column.cost': 'Cost',
+  'agentDeliveries.column.delivery': 'Delivery',
+  'agentDeliveries.column.duration': 'Working time',
+  'agentDeliveries.column.result': 'Result',
+  'agentDeliveries.column.settledAt': 'Delivered at',
+  'agentDeliveries.empty':
+    'No deliveries yet. Each conversation, thread or task this Agent finishes shows up here once it is archived.',
+  'agentDeliveries.loadError': 'Could not load the deliveries.',
+  'agentDeliveries.loadMore': 'Load more',
+  'agentDeliveries.result.firstPass': 'Passed first time',
+  'agentDeliveries.result.rejected': 'Turned down',
+  'agentDeliveries.result.reworked': 'Reworked {{count}}×',
+  'agentDeliveries.result.unmeasured': 'Not measured',
+  'agentDeliveries.retry': 'Retry',
+  'agentDeliveries.summary.avgCost': 'Average cost',
+  'agentDeliveries.summary.delivered': 'Delivered',
+  'agentDeliveries.summary.firstPassRate': 'First-pass rate',
+  'agentDeliveries.summary.firstPassDesc': '{{firstPass}} of {{rounded}} measured',
+  'agentDeliveries.summary.medianDuration': 'Typical working time',
+  'agentDeliveries.untitled': 'Untitled delivery',
+  'agentDeliveries.visibility.requested':
+    'Showing the deliveries you asked for. Workspace owners and admins see every one.',
   'agentBuilder.installPlugin.authRequired': 'Cloud MCP requires sign-in to continue',
   'agentBuilder.installPlugin.cancel': 'Cancel',
   'agentBuilder.installPlugin.clickApproveToConnect':
@@ -762,6 +804,44 @@ export default {
   'heteroAgent.claudeQuota.manage.more': 'More',
   'heteroAgent.claudeQuota.manage.exhausted': 'Exhausted',
   'heteroAgent.claudeQuota.manage.modeAuto': 'Auto balance',
+  'heteroAgent.claudeQuota.manage.pool.label': 'Account pool',
+  'heteroAgent.claudeQuota.manage.pool.none': 'Not bound',
+  'heteroAgent.claudeQuota.manage.pool.missing': 'Deleted pool',
+  'heteroAgent.claudeQuota.manage.pool.envOverride':
+    "This agent's environment picks its own login (a config directory or API key), so its runs don't use the pool.",
+  'heteroAgent.claudeQuota.manage.pool.hint':
+    'Bind a pool to let each run pick an account with quota and a device signed in to it.',
+  'heteroAgent.claudeQuota.manage.pool.boundHint':
+    "A new conversation runs on the pool account with the most quota left, on a device signed in to it; later turns stay on that device until its accounts run out. The agent's own device and account choices are not used.",
+  'heteroAgent.claudeQuota.manage.pool.otherType': '{{name}} (another agent type)',
+  'heteroAgent.accountPool.error.title.empty': 'The account pool has no active account',
+  'heteroAgent.accountPool.error.title.error': "Couldn't read the account pool",
+  'heteroAgent.accountPool.error.title.exhausted': 'Every account in the pool is out of quota',
+  'heteroAgent.accountPool.error.title.not-found': 'The bound account pool no longer exists',
+  'heteroAgent.accountPool.error.title.offline': 'No device for the pool is online',
+  'heteroAgent.accountPool.error.title.outdated': 'The pool devices need an update',
+  'heteroAgent.accountPool.error.title.provider-mismatch':
+    'The account pool is for another agent type',
+  'heteroAgent.accountPool.error.desc.empty':
+    'Add an account to the pool or resume a paused one, then retry.',
+  'heteroAgent.accountPool.error.desc.error': 'Try again in a moment.',
+  'heteroAgent.accountPool.error.desc.exhausted':
+    'Retry once an account resets, or add accounts to the pool.',
+  'heteroAgent.accountPool.error.desc.exhaustedUntil':
+    'The first account comes back at {{time}}. Retry then, or add accounts to the pool.',
+  'heteroAgent.accountPool.error.desc.not-found':
+    'Bind the agent to another pool or a device in its environment settings.',
+  'heteroAgent.accountPool.error.desc.offline':
+    'Accounts with quota are signed in on devices that are offline. Bring one online, then retry.',
+  'heteroAgent.accountPool.error.desc.outdated':
+    'The online devices signed in to accounts with quota run a LobeHub CLI or desktop app too old to route Codex accounts. Update it on one of them, then retry.',
+  'heteroAgent.accountPool.error.desc.provider-mismatch':
+    'Bind the agent to a pool of its own type in its environment settings.',
+  'heteroAgent.accountPool.error.viewPool': 'View pool',
+  'heteroAgent.accountPool.error.retry': 'Retry',
+  'heteroAgent.deviceRejected.fallback':
+    'The device did not give a reason. Check its connection, then retry.',
+  'heteroAgent.deviceRejected.title': 'The device declined this run',
   'heteroAgent.claudeQuota.manage.modeAutoHint':
     'Route each run to the account with the most weekly headroom.',
   'heteroAgent.claudeQuota.manage.modeManual': 'Pin one',
@@ -1011,12 +1091,18 @@ export default {
   'heteroAgent.executionTarget.reconnect': 'Reconnect',
   'heteroAgent.executionTarget.reconnectFailed':
     'Could not reconnect this device. Make sure the desktop app is running, then try again.',
-  'heteroAgent.executionTarget.otherDevicesGroup': 'Other devices',
+  'heteroAgent.executionTarget.cloudMachinesGroup': 'Cloud machines',
+  'heteroAgent.executionTarget.otherDevicesGroup': 'Personal devices',
   'heteroAgent.executionTarget.personalGroup': 'Private Devices',
   'heteroAgent.executionTarget.sandbox': 'Cloud Sandbox',
   'heteroAgent.executionTarget.sandboxDesc': 'Runs in the cloud, no machine needed',
+  'heteroAgent.executionTarget.sandboxFreeTag': 'Free for now',
   'heteroAgent.executionTarget.workspaceGroup': 'Workspace Devices',
-  'heteroAgent.executionTarget.myDevicesGroup': 'My devices',
+  'heteroAgent.executionTarget.myDevicesGroup': 'Personal devices',
+  'heteroAgent.executionTarget.cloudMachineCardDesc':
+    'Persistent files, no install, auto-sleeps when idle',
+  'heteroAgent.executionTarget.cloudMachineCardTitle': 'Use a Cloud Machine',
+  'heteroAgent.executionTarget.cloudMachineRecommended': 'Recommended',
   'heteroAgent.executionTarget.downloadDesktop': 'Get Desktop App',
   'heteroAgent.executionTarget.downloadDesktopDesc': 'Run agents with access to your computer',
   'heteroAgent.executionTarget.downloadDesktopTitle': 'Get the desktop app',
@@ -1028,10 +1114,12 @@ export default {
   'heteroAgent.executionTarget.switchTopic.title': 'Move this topic to another environment?',
   'heteroAgent.executionTarget.unknownDevice': 'Unknown device',
   'heteroAgent.executionTarget.wake': 'Wake now',
-  'heteroAgent.executionTarget.wakeFailed': 'Could not wake this cloud device. Try again.',
+  'heteroAgent.executionTarget.wakeFailed': 'Could not wake this cloud machine. Try again.',
   'heteroAgent.executionTarget.wakeStarting':
-    'The cloud device is still starting. A run on it waits until it is ready.',
+    'The cloud machine is still starting. A run on it waits until it is ready.',
+  'heteroAgent.executionTarget.wakeUpgradeAction': 'View plans & balance',
   'heteroAgent.executionTarget.wakesWhenUsed': 'Wakes when used',
+  'heteroAgent.executionTarget.codingPlanTag': 'Coding plan',
   'hideForYou':
     "Direct message content is hidden. Please enable 'Show Direct Message Content' in settings to view.",
   'history.title': 'The Agent will keep only the latest {{count}} messages.',
@@ -1082,7 +1170,15 @@ export default {
     "Couldn't carry your message to a new conversation. It's still here; try again.",
   'input.idleCache.info':
     'Right after a reply, the model can reuse what it just read, so continuing costs about {{usual}}. After a longer pause it has to read the whole conversation again. For a new question, a new conversation costs less, and what you typed comes along. Amounts are estimates.',
+  'input.idleCache.modelChangedInfo':
+    "A different model can't reuse what the previous one already read, so the next reply reads the whole conversation again. For a new question, a new conversation costs less, and what you typed comes along. Amounts are estimates.",
+  'input.idleCache.modelChangedTitle':
+    'Switched models: the next reply re-reads this conversation, about {{amount}}',
   'input.idleCache.newTopic': 'New conversation to save',
+  'input.idleCache.toolsChangedInfo':
+    "After the tools change, the model can't reuse what it already read, so the next reply reads the whole conversation again. For a new question, a new conversation costs less, and what you typed comes along. Amounts are estimates.",
+  'input.idleCache.toolsChangedTitle':
+    'Tools changed: the next reply re-reads this conversation, about {{amount}}',
   'input.idleCache.title': 'This conversation is long: the next reply costs about {{amount}}',
   'input.inputCompletionError.retry': 'Retry',
   'input.inputCompletionError.settings': 'Settings',
@@ -1639,8 +1735,6 @@ export default {
   'newPiAgent': 'Add Pi',
   'newQoderAgent': 'Add Qoder',
   'newTraeAgent': 'Add TRAE CLI',
-  'newPlatformAgent': 'Connect External Agents',
-  'newPlatformAgentDesc': 'Connect Claude Code, OpenClaw, and other agents',
   'newGroupChat': 'Create Group',
   'agent.copyId': 'Copy Agent ID',
   'agent.copyIdSuccess': 'Agent ID copied',
@@ -1682,6 +1776,8 @@ export default {
   // Connect Agent wizard (device-first): pick a machine, auto-scan the agents
   // installed on it, connect the selected ones
   'connectAgent.create.title': 'Connect Agent',
+  'connectAgent.create.pickRuntimeDevice': 'Choose a personal device to see its installed agents.',
+  'connectAgent.create.noRuntimeDevices': 'No personal devices online',
   'connectAgent.create.stepDevice':
     'Step 1 of 3 · Pick the machine your agents run on — it will be scanned automatically.',
   'connectAgent.create.stepAgents': 'Step 2 of 3 · {{device}}',
@@ -1716,6 +1812,7 @@ export default {
   'connectAgent.create.detectedCount': '{{total}} detected — select the ones to connect',
   'connectAgent.create.notInstalled': 'Not installed',
   'connectAgent.create.selectFirst': 'Select at least one detected agent',
+  'connectAgent.create.selectRuntime': 'Choose an installed runtime',
   'connectAgent.create.customizeName': 'Customize Name…',
   'connectAgent.create.connect': 'Connect',
   'connectAgent.create.connectOne': 'Connect {{name}}',
@@ -1747,6 +1844,7 @@ export default {
   'connectAgent.providerDesc.pi': 'Minimal coding agent CLI',
   'connectAgent.providerDesc.qoder': 'Qoder coding agent CLI',
   'connectAgent.providerDesc.trae': 'TRAE Enterprise coding agent CLI',
+  'connectAgent.providerDesc.external': 'An agent registered on the device',
   'connectAgent.providerDesc.openclaw': 'Personal agent platform',
   'connectAgent.providerDesc.hermes': 'Personal agent platform',
 
@@ -1762,6 +1860,13 @@ export default {
     'This agent has no bound device. Edit the agent profile to configure one.',
   'platformAgent.deviceGuard.refresh': 'Refresh',
   'platformAgent.deviceGuard.configure': 'Configure',
+  'platformAgent.deviceGuard.wakeFailed.desc': 'Check your plan and try again.',
+  'platformAgent.deviceGuard.wakeFailed.title': "Couldn't start the cloud machine",
+  'platformAgent.deviceGuard.wakeRetry': 'Try again',
+  'platformAgent.deviceGuard.wakeStarting.desc':
+    "It hasn't come online yet. Try again in a moment.",
+  'platformAgent.deviceGuard.wakeStarting.title': 'The cloud machine is still starting',
+  'platformAgent.deviceGuard.waking.title': 'Waking up the cloud machine…',
   'newPage': 'Create Page',
   'noReply.reason.already_handled': 'Someone else is on it',
   'noReply.reason.duplicate': 'Already answered',
@@ -1790,11 +1895,22 @@ export default {
   'operation.sendMessage': 'Sending message',
   'owner': 'Group owner',
   'pageCopilot.title': 'Page Agent',
+  'messageReply.label': 'Reply to {{sender}}:',
+  'messageReply.remove': 'Remove reply',
   'pageSelection.lines': 'Lines {{start}}-{{end}}',
   'pageSelection.reference': 'Selected Text',
   'textSelection.copied': 'Copied',
   'textSelection.copy': 'Copy',
-  'textSelection.quote': 'Quote',
+  'textSelection.explain': 'Explain',
+  'textSelection.more': 'More actions',
+  'textSelection.presetBusy': 'Available once the current reply finishes',
+  'textSelection.presetPrompt.explain': 'Explain the quoted text.',
+  'textSelection.presetPrompt.search':
+    'Search the web for the quoted text and summarize what you find.',
+  'textSelection.presetPrompt.translate': 'Translate the quoted text into {{language}}.',
+  'textSelection.reply': 'Reply',
+  'textSelection.search': 'Search',
+  'textSelection.translate': 'Translate',
   'pin': 'Pin',
   'pinOff': 'Unpin',
   'recommendAgent': 'Add to recommended agents',
@@ -1830,9 +1946,6 @@ export default {
   'memory.on.desc': 'Allow AI to actively search and manage your memories during conversation.',
   'memory.on.title': 'Enable Memory Tool',
   'memory.title': 'Memory',
-  'gatewayMode.cardTitle': 'Agent Gateway Mode',
-  'gatewayMode.desc':
-    "Run agents in the cloud through LobeHub's Agent Gateway. Tasks keep running even after you close the page.",
   'sandboxStorage.persistentUpsell': 'Persistent working directory',
   'sandboxStorage.setUpEnvironmentDesc': 'A persistent directory lives in an environment',
   'sandboxStorage.setUpEnvironment': 'Set up an environment',
@@ -1912,6 +2025,8 @@ export default {
   'chatMode.chat': 'Chat',
   'chatMode.chatDesc': 'No runtime environment or autonomy; uses fewer tokens',
   'chatMode.select': 'Switch Mode',
+  'chatMode.locked':
+    'The mode is fixed after the first message. Start a new topic to choose another mode.',
   'runtimeEnv.mode.cloud': 'Cloud Sandbox',
   'runtimeEnv.mode.cloudDesc': 'Run in a secure cloud sandbox',
   'runtimeEnv.mode.local': 'Local',
@@ -2153,8 +2268,14 @@ export default {
   'signalCallbacks.empty': 'No callback messages',
   'signalCallbacks.expand': 'Show details',
   'signalCallbacks.title': '{{tool}} · {{count}} callback updates',
-  'taskCompletion.title': '{{tool}} "{{description}}" finished',
-  'taskCompletion.titleWithoutDescription': '{{tool}} finished',
+  'taskCompletion.notice': '{{subject}} "{{title}}" {{status}}',
+  'taskCompletion.noticeWithoutTitle': '{{subject}} {{status}}',
+  'taskCompletion.status.completed': 'finished',
+  'taskCompletion.status.ended': 'ended',
+  'taskCompletion.status.failed': 'failed',
+  'taskCompletion.status.stopped': 'was stopped',
+  'taskCompletion.subject.command': 'Background command',
+  'taskCompletion.subject.subagent': 'Subagent',
   'skillViewer.files': 'Files',
   'skillViewer.foldFiles': 'Hide files',
   'skillViewer.unfoldFiles': 'Show files',
@@ -2185,6 +2306,7 @@ export default {
   'tab.webhook': 'Webhook',
   'tab.profile': 'Agent Profile',
   'tab.profileBasic': 'Profile',
+  'tab.deliveries': 'Deliveries',
   'tab.skills': 'Skills',
   'tab.search': 'Search',
   'tab.goalsAndTasks': 'Tasks and goals',
@@ -2322,6 +2444,16 @@ export default {
   'taskDetail.acceptanceState.verifying': 'Verifying',
   'taskDetail.acceptanceWait.title': 'Waiting on acceptance',
   'taskDetail.assignee': 'Assignee',
+  'taskDetail.fusePause.desc':
+    'The schedule won’t run again until a run succeeds. Check the latest run’s error, then run the task now.',
+  'taskDetail.fusePause.insufficientBudget.desc':
+    'Your account is out of usage for these runs. Upgrade your plan or top up, or wait for your usage to reset, then run the task now.',
+  'taskDetail.fusePause.insufficientBudget.title': 'Paused: out of usage',
+  'taskDetail.fusePause.paidModelRequired.desc':
+    'This task’s model is available on paid plans only. Upgrade your plan, or switch the task to an available model, then run it now.',
+  'taskDetail.fusePause.paidModelRequired.title': 'Paused: model needs a paid plan',
+  'taskDetail.fusePause.title_one': 'Paused after {{count}} failed run',
+  'taskDetail.fusePause.title_other': 'Paused after {{count}} failed runs in a row',
   'taskDetail.goalTimeline.hover.cost': 'Cost',
   'taskDetail.goalTimeline.hover.duration': 'Duration',
   'taskDetail.goalTimeline.hover.status': 'Status',
@@ -3496,6 +3628,28 @@ export default {
   'taskList.bulk.unarchive': 'Unarchive',
   'taskList.bulk.unassignAgent': 'No agent',
   'taskList.bulk.unassignMember': 'Unassign member',
+  'taskList.calendar.cardLabel': '{{time}} {{name}} · {{status}}',
+  'taskList.calendar.createOnDay': 'Schedule a task on this day',
+  'taskList.calendar.dayFormat': 'ddd, MMM D',
+  'taskList.calendar.empty.create': 'Create automated task',
+  'taskList.calendar.empty.description':
+    'Automated tasks run on a schedule. Each run shows up here with its result and a short note.',
+  'taskList.calendar.empty.title': 'No automated tasks yet',
+  'taskList.calendar.groupLabel': '{{name}} · {{count}} runs this day · {{status}}',
+  'taskList.calendar.groupLabelFailed': '{{name}} · {{count}} runs this day, {{failed}} failed',
+  'taskList.calendar.monthFormat': 'MMMM YYYY',
+  'taskList.calendar.more': '+{{count}} more',
+  'taskList.calendar.nextMonth': 'Next month',
+  'taskList.calendar.prevMonth': 'Previous month',
+  'taskList.calendar.status.failed': 'Failed',
+  'taskList.calendar.status.planned': 'Planned',
+  'taskList.calendar.status.running': 'Running',
+  'taskList.calendar.status.skipped': 'Skipped',
+  'taskList.calendar.status.succeeded': 'Succeeded',
+  'taskList.calendar.timezone': 'Times are shown in {{timezone}}',
+  'taskList.calendar.today': 'Today',
+  'taskList.calendar.truncated':
+    'This month has more than the calendar can show. Narrow it with a filter to see the rest.',
   'taskList.breadcrumb.task': 'Task',
   'taskList.empty': 'No tasks yet',
   'taskList.emptyHero.greeting': 'What should we tackle today?',
@@ -3599,6 +3753,10 @@ export default {
   'taskList.scheduled.state.stopped_other': 'Stopped after {{count}} failed runs',
   'taskList.scheduled.state.stopped.hint':
     'It won’t run again until a run succeeds. Open the task to see the error, then run it now',
+  'taskList.scheduled.state.stopped.insufficientBudget.hint':
+    'Out of usage. Upgrade or top up, or wait for your usage to reset, then run it now',
+  'taskList.scheduled.state.stopped.paidModelRequired.hint':
+    'Its model is available on paid plans only. Upgrade, or switch to an available model, then run it now',
   'taskList.scheduled.title': 'Scheduled tasks',
   'taskList.subtaskProgress.loadFailed':
     "Couldn't load sub-tasks. Click the progress badge to retry.",
@@ -3664,6 +3822,7 @@ export default {
   'taskList.kanban.runFailed': "Couldn't start the task",
   'taskList.kanban.showColumn': 'Show column',
   'taskList.view.board': 'Board',
+  'taskList.view.calendar': 'Calendar',
   'taskList.view.list': 'List',
   'taskList.viewAll': 'View all',
   'thread.closeSubagentThread': 'Hide Detail',
@@ -3753,20 +3912,6 @@ export default {
   'tool.intervention.mode.manual': 'Manual',
   'tool.intervention.mode.manualDesc':
     'Asks before each invocation, except actions you chose not to be asked about again',
-  'tool.intervention.onboarding.agentIdentity.editHint':
-    'You can edit the name or avatar directly below.',
-  'tool.intervention.onboarding.agentIdentity.namePlaceholder': 'Agent name',
-  'tool.intervention.onboarding.agentIdentity.title': "I'll update my name and avatar",
-  'tool.intervention.onboarding.agentIdentity.titleAvatarOnly': "I'll update my avatar",
-  'tool.intervention.onboarding.agentIdentity.titleNameOnly': "I'll update my name",
-  'tool.intervention.onboarding.userProfile.applyHint':
-    'These details will be saved to your profile after approval.',
-  'tool.intervention.onboarding.userProfile.description':
-    'Approving this change updates your onboarding profile so the Agent can tailor future replies.',
-  'tool.intervention.onboarding.userProfile.eyebrow': 'Onboarding approval',
-  'tool.intervention.onboarding.userProfile.fullName': 'Full name',
-  'tool.intervention.onboarding.userProfile.responseLanguage': 'Response language',
-  'tool.intervention.onboarding.userProfile.title': 'Confirm your profile update',
   'tool.intervention.reject': 'Reject',
   'tool.intervention.rejectOnly': 'Reject',
   'tool.intervention.rejectReasonPlaceholder': "Tell the agent what you'd like instead",
@@ -3994,7 +4139,6 @@ export default {
   'workflow.toolDisplayName.execScript': 'Executed a script',
   'workflow.toolDisplayName.execute': 'Executed calculation',
   'workflow.toolDisplayName.executeCode': 'Executed code',
-  'workflow.toolDisplayName.finishOnboarding': 'Finished onboarding',
   'workflow.toolDisplayName.getCommandOutput': 'Read command output',
   'workflow.toolDisplayName.getDocument': 'Read a document',
   'workflow.toolDisplayName.getPageContent': 'Read Page content',
@@ -4020,10 +4164,7 @@ export default {
   'workflow.toolDisplayName.renameLocalFile': 'Renamed a file',
   'workflow.toolDisplayName.replaceText': 'Replaced text',
   'workflow.toolDisplayName.runCommand': 'Ran a command',
-  'workflow.toolDisplayName.saveUserQuestion': 'Recorded info',
   'workflow.toolDisplayName.search': 'Searched the web',
-  'workflow.toolDisplayName.showAgentMarketplace': 'Assembled agent team',
-  'workflow.toolDisplayName.submitAgentPick': 'Picked agents',
   'workflow.toolDisplayName.searchAgent': 'Searched agents',
   'workflow.toolDisplayName.searchKnowledgeBase': 'Searched knowledge base',
   'workflow.toolDisplayName.searchLocalFiles': 'Searched files',
@@ -4036,7 +4177,6 @@ export default {
   'workflow.toolDisplayName.updateLoadRule': 'Updated load rule',
   'workflow.toolDisplayName.updatePlan': 'Updated plan',
   'workflow.toolDisplayName.updateTodos': 'Updated todos',
-  'workflow.toolDisplayName.writeDocument': 'Wrote a document',
   'workflow.toolDisplayName.writeLocalFile': 'Wrote a file',
   'workflow.awaitingConfirmation': 'Awaiting your confirmation',
   'workflow.collapse': 'Collapse',
@@ -4416,6 +4556,11 @@ export default {
   'workingPanel.skills.convert.title': 'Convert document to skill',
   'workingPanel.skills.convert.titleLabel': 'Title',
   'workingPanel.skills.convert.titlePlaceholder': 'e.g. Weekly Report',
+  'workingPanel.skills.delete.content':
+    'This will delete the skill and all its files from this agent.',
+  'workingPanel.skills.delete.error': 'Could not delete the skill.',
+  'workingPanel.skills.delete.success': 'Skill deleted',
+  'workingPanel.skills.delete.title': 'Delete “{{name}}”?',
   'workingPanel.skills.detail.title': 'Skill details',
   'workingPanel.skills.empty': 'No skills available',
   'workingPanel.skills.noSearchResults': 'No matching skills',
@@ -4483,6 +4628,18 @@ export default {
   'workingPanel.files.validation.whitespace': "Names can't start or end with a space",
   'workingPanel.files.collapseAll': 'Collapse Folders in Explorer',
   'workingPanel.files.empty': 'No files in this workspace',
+  'workingPanel.files.indexTruncatedNotice':
+    'Too many files to list them all — only the first entries are shown',
+  'workingPanel.files.download.action': 'Download',
+  'workingPanel.files.download.failed': "Couldn't download {{name}} from the sandbox",
+  'workingPanel.files.download.preparing': 'Preparing {{name}}\u2026',
+  'workingPanel.files.sandbox.expired': 'Sandbox recycled',
+  'workingPanel.files.sandbox.expiredDesc':
+    "This conversation's temporary sandbox was recycled, and the files in it are no longer available. Switch this agent to a Cloud Machine to keep files persistently across sessions.",
+  'workingPanel.files.sandbox.switchToCloud': 'Use Cloud Machine',
+  'workingPanel.files.sandbox.notStarted': 'Sandbox not started yet',
+  'workingPanel.files.sandbox.notStartedDesc':
+    'Files the agent writes in its temporary sandbox show up here while it runs.',
   'workingPanel.files.unreadable':
     "Couldn't read this workspace — it may not exist yet, or the listing failed",
   'workingPanel.files.filters.changedOnly': 'Show Git Changes Only',
@@ -4745,17 +4902,6 @@ export default {
   'worktreeRestore.waiting': 'Waiting for the worktree cleanup to finish before restoring it…',
   'you': 'You',
   'sandboxDrive.root': 'Root',
-  'sandboxOptions.temporary': 'Temporary',
-  'sandboxDrive.title': 'Cloud drive',
-  'sandboxDrive.browseOther': 'Choose another folder…',
-  'sandboxDrive.fallback.directoryMissing':
-    'This folder no longer exists on the drive. Runs use a temporary sandbox until you pick another folder.',
-  'sandboxDrive.fallback.instanceUnavailable':
-    'This folder can’t be used here any more. Runs use a temporary sandbox until you pick another folder.',
-  'sandboxDrive.fallback.rootNotAllowed':
-    'The public drive’s root cannot be a working folder. This run will use a temporary sandbox; pick a folder.',
-  'sandboxDrive.fallback.instanceRebuildRequired':
-    'This private folder is on the public drive and can’t be used there. This run will use a temporary sandbox; pick another folder.',
   'input.costEstimate.hintUsd': 'Estimated cost: about {{amount}}',
   'input.costEstimate.usdPerMillionTokens': '{{amount}} / 1M tokens',
   'resource.artifacts.history.restoreFailedRetry':

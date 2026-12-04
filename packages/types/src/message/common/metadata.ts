@@ -1,9 +1,12 @@
 import { z } from 'zod';
 
 import { RequestTrigger } from '../../agentRuntime';
+import type { ConversationMode } from '../../topic';
 import type { WorkRegistrationIntent } from '../../work';
 import type { MessageContextAccounting } from './contextAccounting';
 import { MessageContextAccountingSchema } from './contextAccounting';
+import type { ContextReplaySnapshot } from './contextReplay';
+import { ContextReplaySnapshotSchema } from './contextReplay';
 import type { ContextSelection } from './contextSelection';
 import { ContextSelectionSchema } from './contextSelection';
 import type { PageSelection } from './pageSelection';
@@ -241,6 +244,8 @@ export const MessageSignalSchema = z.object({
   sequence: z.number().optional(),
   sourceToolCallId: z.string(),
   sourceToolName: z.string(),
+  taskStatus: z.enum(['completed', 'failed', 'stopped']).optional(),
+  taskSummary: z.string().optional(),
   type: z.enum(['tool-stdout', 'tool-callback', 'task-completion']),
 });
 
@@ -451,6 +456,8 @@ export interface BotSenderMetadata {
 }
 
 export const MessageMetadataSchema = ModelUsageSchema.merge(ModelPerformanceSchema).extend({
+  contextReplay: ContextReplaySnapshotSchema.optional(),
+  conversationMode: z.enum(['agent', 'chat']).optional(),
   botSender: BotSenderMetadataSchema.optional(),
   externalOrigin: ExternalOriginMetadataSchema.optional(),
   agentDispatch: AgentDispatchMetadataSchema.optional(),
@@ -522,12 +529,26 @@ export const MessageMetadataSchema = ModelUsageSchema.merge(ModelPerformanceSche
  * persisted human sender. A client-supplied copy would let any caller make a
  * message read as another agent's, so client-writable inputs drop it.
  */
-export const ClientMessageMetadataSchema = MessageMetadataSchema.omit({ agentSender: true });
+export const ClientMessageMetadataSchema = MessageMetadataSchema.omit({
+  agentSender: true,
+  conversationMode: true,
+  contextReplay: true,
+});
 
 /** Drops server-owned blocks from metadata a client sent untyped (passthrough / record inputs). */
 export const omitServerOwnedMessageMetadata = <T>(metadata: T): T => {
-  if (!metadata || typeof metadata !== 'object' || !('agentSender' in metadata)) return metadata;
-  const { agentSender: _agentSender, ...rest } = metadata as Record<string, unknown>;
+  if (
+    !metadata ||
+    typeof metadata !== 'object' ||
+    !('agentSender' in metadata || 'conversationMode' in metadata || 'contextReplay' in metadata)
+  )
+    return metadata;
+  const {
+    agentSender: _agentSender,
+    conversationMode: _conversationMode,
+    contextReplay: _contextReplay,
+    ...rest
+  } = metadata as Record<string, unknown>;
   return rest as T;
 };
 
@@ -608,11 +629,15 @@ export interface MessageMetadata {
    * one; see {@link MessageContextAccounting}.
    */
   contextAccounting?: MessageContextAccounting;
+  /** Private runtime input delta committed before this assistant generation. */
+  contextReplay?: ContextReplaySnapshot;
   /**
    * Generic context selections attached to user messages.
    * Page selections remain mirrored in `pageSelections` for compatibility.
    */
   contextSelections?: ContextSelection[];
+  /** Server-confirmed mode of the user turn, independent of model capabilities. */
+  conversationMode?: ConversationMode;
   /**
    * This row is a DUPLICATED transcript (agent/group copy, workspace import),
    * not a generation event in its current scope: the tokens were consumed by
@@ -941,6 +966,9 @@ export interface MessageTaskCallback {
  * promotes to a dedicated `messages.signal` column with the same
  * shape (plus `rootSourceId` / `scopeKey` for agent-signal alignment).
  */
+/** How a background task ended, as recorded on its `task-completion` signal. */
+export type MessageTaskStatus = 'completed' | 'failed' | 'stopped';
+
 export interface MessageSignal {
   /** Nth push from the same source (1 = first repeat result). */
   sequence?: number;
@@ -948,6 +976,18 @@ export interface MessageSignal {
   sourceToolCallId: string;
   /** Tool name for UI labelling, e.g. `Monitor`. */
   sourceToolName: string;
+  /**
+   * How the background task ended, from CC's `task_notification.status`
+   * (`killed` normalized to `stopped`). Only on `task-completion`; absent on
+   * messages persisted before it was recorded.
+   */
+  taskStatus?: MessageTaskStatus;
+  /**
+   * CC's one-line `task_notification.summary`, e.g. `Agent "Review" finished`
+   * or `Background command "Run tests" failed with exit code 1`. Only on
+   * `task-completion`.
+   */
+  taskSummary?: string;
   /**
    * Discriminator for the trigger source.
    *

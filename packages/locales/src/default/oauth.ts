@@ -33,6 +33,8 @@ export default {
   'consent.redirecting': 'Authorization successful, redirecting...',
   'consent.scope.acceptance-review':
     'Comment on this acceptance and accept or send it back from its preview page',
+  'consent.scope.agent-transfer':
+    'Move your agents to another workspace or hand them to another member',
   'consent.scope.email': 'Access your email address',
   'consent.scope.generation-read': 'View your generated images, videos and audio',
   'consent.scope.generation-write':
@@ -40,8 +42,13 @@ export default {
   'consent.scope.offline_access': 'Allow the client to access your data',
   'consent.scope.openid': 'Authenticate using your LobeHub account',
   'consent.scope.profile': 'Access your basic profile information (name, avatar, etc.)',
+  'consent.scope.run-read': 'View your agent runs, their status and live output',
+  'consent.scope.run-write':
+    'Control your agent runs: cancel, steer, approve tool calls and send tool results',
   'consent.scope.sync-read': 'Read your synchronized data',
   'consent.scope.sync-write': 'Write and update your synchronized data',
+  'consent.scope.tool-invoke':
+    'Call your installed connector and MCP tools on your behalf, using their stored credentials',
   'consent.thirdParty.developedBy': 'By {{developerName}}',
   'consent.thirdParty.notice':
     'This application is created by a third-party developer and is not operated by LobeHub. Once authorized, it can act on your behalf and use your account quota.',
