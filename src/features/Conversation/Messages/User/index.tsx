@@ -8,6 +8,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
+import { ICON_SIZE } from '@/const/iconSize';
 import { ChatItem } from '@/features/Conversation/ChatItem';
 import { getMcpEventSource } from '@/features/Conversation/Markdown/plugins/McpEvent/parseMcpEvent';
 import { getScmEventSource } from '@/features/Conversation/Markdown/plugins/ScmEvent/parseScmEvent';
@@ -15,6 +16,7 @@ import { getWebhookEventSource } from '@/features/Conversation/Markdown/plugins/
 import { useMessageCommentCount } from '@/features/TopicComment/hooks';
 import MessageCommentBadge from '@/features/TopicComment/MessageCommentBadge';
 import { useUserAvatar } from '@/hooks/useUserAvatar';
+import { useChatStore } from '@/store/chat';
 import { useSessionStore } from '@/store/session';
 import { sessionSelectors } from '@/store/session/selectors';
 import { useUserStore } from '@/store/user';
@@ -32,6 +34,7 @@ import { CardActionSourceFooter } from './CardActionSourceFooter';
 import AgentSenderSourceLink from './components/AgentSenderSourceLink';
 import { McpEventAvatar, McpEventSenderTitle } from './components/McpEventSender';
 import UserMessageContent from './components/MessageContent';
+import PendingUploadActions from './components/PendingUploadActions';
 import ReplyHeaderLine from './components/ReplyHeaderLine';
 import { resolveReplyLine } from './components/replyLine';
 import { ScmEventAvatar, ScmEventSenderTitle } from './components/ScmEventSender';
@@ -82,6 +85,7 @@ const UserMessage = memo<UserMessageProps>(({ id, disableEditing, index }) => {
   const selfAvatar = useUserAvatar();
   const selfTitle = useUserStore(userProfileSelectors.displayUserName);
   const activeWorkspaceId = useActiveWorkspaceId();
+  const isUploadPending = useChatStore((s) => s.voiceMessageUploadMap[id]?.kind === 'attachments');
   const { count: commentCount, topicId: commentTopicId } = useMessageCommentCount(id);
 
   // In workspaces every user bubble shows its sender avatar so ownership is
@@ -164,7 +168,9 @@ const UserMessage = memo<UserMessageProps>(({ id, disableEditing, index }) => {
       showTitle={showSender && !scmSource && !mcpSource}
       time={createdAt}
       actionAddon={
-        commentCount > 0 && commentTopicId ? (
+        isUploadPending ? (
+          <PendingUploadActions imageList={item.imageList} messageId={id} />
+        ) : commentCount > 0 && commentTopicId ? (
           <MessageCommentBadge count={commentCount} messageId={id} topicId={commentTopicId} />
         ) : undefined
       }
@@ -204,7 +210,7 @@ const UserMessage = memo<UserMessageProps>(({ id, disableEditing, index }) => {
               color={cssVar.colorTextTertiary}
               icon={CornerDownRight}
               role={'img'}
-              size={16}
+              size={ICON_SIZE.md}
             />
           </Tooltip>
         ) : undefined

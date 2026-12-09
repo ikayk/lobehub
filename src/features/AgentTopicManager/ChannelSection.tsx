@@ -11,9 +11,11 @@ import { CircleDollarSign, Hash, Zap } from 'lucide-react';
 import { Fragment, type KeyboardEvent, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ICON_SIZE } from '@/const/iconSize';
 import RequesterAvatar from '@/features/ChannelRunTopics/RequesterAvatar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActivityTime } from '@/hooks/useActivityTime';
+import { useDensity, useDensityTokens } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { channelRunTopicTitle, getTimeGroupTitle } from './utils';
@@ -33,11 +35,14 @@ export const channelCardStyles = stylex.create({
   card: {
     cursor: 'pointer',
     minHeight: 96,
-    padding: 14,
+    padding: densityTokens['--lobe-density-space-lg'],
     transform: { 'default': null, ':hover': 'translateY(-1px)' },
     boxShadow: { 'default': null, ':hover': '0 4px 12px rgb(0 0 0 / 6%)' },
     transitionDuration: '0.18s',
     transitionProperty: 'transform, box-shadow',
+  },
+  cardCompact: {
+    minHeight: 84,
   },
   icon: { color: cssVar.colorTextDescription, flexShrink: 0 },
   title: {
@@ -60,7 +65,7 @@ export const channelCardStyles = stylex.create({
     color: cssVar.colorTextSecondary,
     fontSize: 13,
     fontWeight: 500,
-    marginBlockStart: 8,
+    marginBlockStart: densityTokens['--lobe-density-space-sm'],
     paddingBlockEnd: 4,
   },
   where: {
@@ -75,6 +80,7 @@ const ChannelRunTopicCard = memo<{ agentId: string; topic: ChannelRunTopic }>(
   ({ agentId, topic }) => {
     const { t } = useTranslation('topic');
     const navigate = useWorkspaceAwareNavigate();
+    const { compact, tokens } = useDensity();
     const activity = useActivityTime(topic.updatedAt ?? topic.createdAt);
     const open = () => navigate(AGENT_CHANNEL_RUN_TOPIC_URL(agentId, topic.id));
     const requesterName = topic.requester?.name || t('channelRunTopics.unknownRequester');
@@ -88,11 +94,13 @@ const ChannelRunTopicCard = memo<{ agentId: string; topic: ChannelRunTopic }>(
 
     return (
       <Block
-        className={stylex.props(channelCardStyles.card).className}
-        gap={8}
+        gap={tokens.spaceSm}
         role={'link'}
         tabIndex={0}
         variant={'outlined'}
+        className={
+          stylex.props(channelCardStyles.card, compact && channelCardStyles.cardCompact).className
+        }
         onClick={open}
         onKeyDown={(event: KeyboardEvent) => {
           if (event.key === 'Enter') open();
@@ -103,7 +111,8 @@ const ChannelRunTopicCard = memo<{ agentId: string; topic: ChannelRunTopic }>(
           <Text
             ellipsis
             className={stylex.props(channelCardStyles.title).className}
-            fontSize={14}
+            fontSize={tokens.fontSize}
+            lineHeight={`${tokens.lineHeight}px`}
             title={`${requesterName} · ${title}`}
             weight={600}
           >
@@ -120,7 +129,11 @@ const ChannelRunTopicCard = memo<{ agentId: string; topic: ChannelRunTopic }>(
           </Text>
         )}
         <Flexbox horizontal align={'center'} gap={4} title={where}>
-          <Icon className={stylex.props(channelCardStyles.icon).className} icon={Hash} size={12} />
+          <Icon
+            className={stylex.props(channelCardStyles.icon).className}
+            icon={Hash}
+            size={ICON_SIZE.xs}
+          />
           <Text
             ellipsis
             className={stylex.props(channelCardStyles.where).className}
@@ -141,7 +154,7 @@ const ChannelRunTopicCard = memo<{ agentId: string; topic: ChannelRunTopic }>(
               style={NUMBER_STYLE}
               title={`${totalTokens} tokens`}
             >
-              <Icon icon={Zap} size={11} />
+              <Icon icon={Zap} />
               {formatTokenNumber(totalTokens)}
             </Flexbox>
           )}
@@ -153,7 +166,7 @@ const ChannelRunTopicCard = memo<{ agentId: string; topic: ChannelRunTopic }>(
               style={NUMBER_STYLE}
               title={`$${totalCost.toFixed(4)}`}
             >
-              <Icon icon={CircleDollarSign} size={11} />
+              <Icon icon={CircleDollarSign} />
               {formatPrice(totalCost, 2)}
             </Flexbox>
           )}
@@ -178,10 +191,11 @@ interface ChannelSectionProps {
  */
 const ChannelSection = memo<ChannelSectionProps>(({ agentId, groups, showGroupTitles }) => {
   const { t } = useTranslation('topic');
+  const { contentGap } = useDensityTokens();
   if (groups.every((group) => group.children.length === 0)) return null;
 
   return (
-    <Flexbox gap={12}>
+    <Flexbox gap={contentGap}>
       <Flexbox gap={2}>
         <Text fontSize={13} type={'secondary'} weight={500}>
           {t('management.channels.title')}

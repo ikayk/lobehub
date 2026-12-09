@@ -329,7 +329,8 @@ const TextSelectionActionLayer = memo<TextSelectionActionLayerProps>(
               onPointerDown={handleToolbarPointerDown}
             >
               <Button
-                icon={<ReplyIcon size={14} />}
+                icon={<ReplyIcon size="1em" />}
+                shape={'round'}
                 size={'small'}
                 variant={'ghost'}
                 onClick={handleReply}
@@ -337,7 +338,8 @@ const TextSelectionActionLayer = memo<TextSelectionActionLayerProps>(
                 {t('textSelection.reply')}
               </Button>
               <Button
-                icon={copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                icon={copied ? <CheckIcon size="1em" /> : <CopyIcon size="1em" />}
+                shape={'round'}
                 size={'small'}
                 variant={'ghost'}
                 onClick={handleCopy}
@@ -357,7 +359,8 @@ const TextSelectionActionLayer = memo<TextSelectionActionLayerProps>(
               >
                 <Button
                   aria-label={t('textSelection.more')}
-                  icon={<EllipsisIcon size={14} />}
+                  icon={<EllipsisIcon size="1em" />}
+                  shape={'round'}
                   size={'small'}
                   title={t('textSelection.more')}
                   variant={'ghost'}

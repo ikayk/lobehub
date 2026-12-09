@@ -18,6 +18,7 @@ import {
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ICON_SIZE } from '@/const/iconSize';
 import { openPickWorkingDirModal } from '@/features/WorkingDirectory';
 import {
   resolveAgentWorkingDirectorySource,
@@ -36,6 +37,8 @@ import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
+import { useDensityTokens } from '@/styles/density';
+import { densityTokens } from '@/styles/density.stylex';
 
 import { useTopicId } from '../hooks/useTopicId';
 import DashedFolderIcon from './DashedFolderIcon';
@@ -61,7 +64,7 @@ const styles = stylex.create({
   },
   chooseFolderItem: {
     cursor: 'pointer',
-    paddingBlock: '8px',
+    paddingBlock: densityTokens['--lobe-density-space-sm'],
     paddingInline: '8px',
     borderRadius: cssVar.borderRadius,
     fontSize: '13px',
@@ -72,7 +75,7 @@ const styles = stylex.create({
   },
   clearText: {
     cursor: 'pointer',
-    paddingBlockStart: '6px',
+    paddingBlockStart: densityTokens['--lobe-density-space-xs'],
     paddingBlockEnd: '2px',
     paddingInline: '8px',
     fontSize: '11px',
@@ -82,7 +85,7 @@ const styles = stylex.create({
   },
   dirItem: {
     cursor: 'pointer',
-    paddingBlock: '6px',
+    paddingBlock: densityTokens['--lobe-density-space-xs'],
     paddingInline: '8px',
     borderRadius: cssVar.borderRadius,
     transition: 'background-color 0.2s',
@@ -122,7 +125,7 @@ const styles = stylex.create({
     borderBlockEndColor: cssVar.colorSplit,
   },
   sectionTitle: {
-    paddingBlockStart: '6px',
+    paddingBlockStart: densityTokens['--lobe-density-space-xs'],
     paddingBlockEnd: '2px',
     paddingInline: '8px',
     fontSize: '11px',
@@ -161,7 +164,7 @@ const ChooseLocalFolderRow = memo<{
       gap={8}
       onClick={handleClick}
     >
-      <Icon icon={FolderOpenIcon} size={14} />
+      <Icon icon={FolderOpenIcon} />
       <span>{t('workingDirectory.chooseDifferentFolder')}</span>
     </Flexbox>
   );
@@ -196,7 +199,7 @@ const AddRemoteFolderRow = memo<{
       gap={8}
       onClick={handleClick}
     >
-      <Icon icon={FolderPlusIcon} size={14} />
+      <Icon icon={FolderPlusIcon} />
       <span>{t('workingDirectory.addFolder')}</span>
     </Flexbox>
   );
@@ -224,6 +227,7 @@ const WorkingDirectoryPicker = memo<WorkingDirectoryPickerProps>(({ agentId }) =
   const { t } = useTranslation('device');
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
+  const { spaceBase } = useDensityTokens();
   const activeRowRef = useRef<HTMLDivElement>(null);
 
   // Populate the device store (SWR dedupes across callers). Devices sit behind an
@@ -428,7 +432,11 @@ const WorkingDirectoryPicker = memo<WorkingDirectoryPickerProps>(({ agentId }) =
             )}
           </div>
           {isActive && (
-            <Icon icon={CheckIcon} size={16} style={{ color: cssVar.colorSuccess, flex: 'none' }} />
+            <Icon
+              icon={CheckIcon}
+              size={ICON_SIZE.xs}
+              style={{ color: cssVar.colorSuccess, flex: 'none' }}
+            />
           )}
         </Flexbox>
       </Flexbox>
@@ -442,7 +450,7 @@ const WorkingDirectoryPicker = memo<WorkingDirectoryPickerProps>(({ agentId }) =
           <Input
             autoFocus
             placeholder={t('workingDirectory.searchPlaceholder')}
-            prefix={<Icon icon={SearchIcon} size={14} />}
+            prefix={<Icon icon={SearchIcon} />}
             size="small"
             style={{ paddingInline: 0 }}
             value={search}
@@ -467,7 +475,11 @@ const WorkingDirectoryPicker = memo<WorkingDirectoryPickerProps>(({ agentId }) =
           <Flexbox
             align={'center'}
             justify={'center'}
-            style={{ color: cssVar.colorTextQuaternary, fontSize: 12, padding: '12px 8px' }}
+            style={{
+              color: cssVar.colorTextQuaternary,
+              fontSize: 12,
+              padding: `${spaceBase}px 8px`,
+            }}
           >
             {search.trim() ? t('workingDirectory.noMatch') : t('workingDirectory.noRecent')}
           </Flexbox>
@@ -498,12 +510,15 @@ const WorkingDirectoryPicker = memo<WorkingDirectoryPickerProps>(({ agentId }) =
   const trigger = (
     <div {...stylex.props(workingDirectoryChipStyles.chip)}>
       {selectedDir ? (
-        <DirIcon repoType={recents.find((r) => r.path === selectedDir)?.repoType} />
+        <DirIcon
+          repoType={recents.find((r) => r.path === selectedDir)?.repoType}
+          size={ICON_SIZE.xs}
+        />
       ) : (
-        <DashedFolderIcon size={14} />
+        <DashedFolderIcon size={ICON_SIZE.xs} />
       )}
       <span {...stylex.props(workingDirectoryChipStyles.label)}>{displayName}</span>
-      <Icon icon={ChevronDownIcon} size={12} />
+      <Icon icon={ChevronDownIcon} />
     </div>
   );
 
